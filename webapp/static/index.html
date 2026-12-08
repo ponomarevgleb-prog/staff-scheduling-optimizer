@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Роспись — смена</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="stylesheet" href="/static/style.css?v=12">
+</head>
+<body>
+<div class="app">
+  <nav class="side" id="side" aria-label="Разделы"></nav>
+
+  <main>
+    <div id="login" class="card hidden">
+      <h1>Вход</h1>
+      <p>Напишите боту <b>/sait</b> — он пришлёт ссылку для входа. Ссылка одноразовая, вход сохранится на 30 дней.</p>
+    </div>
+
+    <div id="screen" class="hidden">
+      <header class="top">
+        <div>
+          <div class="sub" id="status">…</div>
+          <div class="daynav">
+            <button type="button" class="btn icon" id="prev" aria-label="Предыдущий день" data-icon="left"></button>
+            <h1 id="title">…</h1>
+            <button type="button" class="btn icon" id="next" aria-label="Следующий день" data-icon="right"></button>
+            <label class="sr" for="date">Дата</label>
+            <input type="date" id="date">
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" id="undo">Отменить ход</button>
+          <button type="button" class="btn" id="variant">Другой вариант</button>
+          <button type="button" class="btn" id="reset">Сбросить правки</button>
+          <button type="button" class="btn" id="cmpbtn">Сравнить с вариантом бота</button>
+          <a class="btn" id="download" href="#">Картинки</a>
+          <a class="btn" id="pdf" href="#">PDF для печати</a>
+          <button type="button" class="btn" id="sendtg">Прислать мне в Telegram</button>
+          <button type="button" class="btn main" id="approve">Утвердить</button>
+        </div>
+      </header>
+
+      <div id="toast" class="toast hidden" role="status"></div>
+
+      <div class="tabs" role="tablist" aria-label="Росписи дня" id="tabs"></div>
+      <div class="tabs-legend"><span><i></i>идёт в очередность (правило «не повторять 3 смены»)</span><span>Ширина — сколько часов действует роспись</span></div>
+
+      <div class="cols">
+        <section class="card plancard" aria-label="Схема">
+          <div class="planhead">
+            <h2 id="slottitle">…</h2>
+            <span class="hint">Перетащите фамилию на номер позиции — кто там стоял, встанет на его место. На телефоне: нажмите фамилию, потом номер.</span>
+          </div>
+          <div class="slotbar">
+            <label>Схема на
+              <select id="size" aria-label="Схема на сколько человек"></select> чел.
+            </label>
+            <span class="sep"></span>
+            <label for="addwho">Добавить в роспись:</label>
+            <select id="addwho"></select>
+            <button type="button" class="btn" id="addbtn">Добавить</button>
+            <span class="zoom" role="group" aria-label="Размер схемы">
+              <button type="button" class="btn icon" id="zout" aria-label="Мельче" data-icon="minus"></button>
+              <span id="zval">100%</span>
+              <button type="button" class="btn icon" id="zin" aria-label="Крупнее" data-icon="plus"></button>
+            </span>
+          </div>
+          <div class="planscroll">
+            <div class="plan" id="plan"><img id="planimg" alt="Схема зала"></div>
+          </div>
+          <form id="cmdform" class="cmd">
+            <label for="cmd">Команда текстом (как в боте)</label>
+            <div class="cmdrow">
+              <input id="cmd" type="text" autocomplete="off" placeholder="добавь Лесникова с 12 на 3/4 · убери Иванова с 20 · поменяй Киселева и Рябинину с 10">
+              <button type="submit" class="btn main">Выполнить</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card hidden" id="cmpcard" aria-label="Сравнение вариантов">
+          <div class="planhead"><h2>Сравнение: ваша роспись и вариант бота</h2>
+            <div class="actions">
+              <button type="button" class="btn" id="cmpnext">Другой вариант бота</button>
+              <button type="button" class="btn main" id="cmptake">Взять вариант бота</button>
+              <button type="button" class="btn" id="cmpclose">Закрыть</button>
+            </div></div>
+          <div class="cmpstats" id="cmpstats"></div>
+          <div class="tablebox"><table class="grid cmp" id="cmptable"></table></div>
+          <p class="muted">Показаны позиции за день: утро → вечер. Жёлтым — где варианты расходятся.</p>
+        </section>
+
+        <aside class="right">
+          <section class="card hidden" id="personcard" aria-label="Выбранный официант">
+            <h2 id="pname">…</h2>
+            <p class="muted" id="phours"></p>
+            <div class="latebox">
+              <label for="lateat">Опоздал(а) — пришёл в</label>
+              <div class="cmdrow"><input id="lateat" type="time" value="12:20"><button type="button" class="btn" id="latebtn">Отметить</button></div>
+              <label for="earlyat">Ушёл(ла) раньше — в</label>
+              <div class="cmdrow"><input id="earlyat" type="time" value="21:00"><button type="button" class="btn" id="earlybtn">Отметить</button></div>
+              <button type="button" class="btn danger" id="awaybtn">Не вышел — убрать на весь день</button>
+            </div>
+            <p class="muted">Бот переделает росписи по часам: опоздал до 12:20 — без него до 13:00; ушёл в 21:10 — без него с 21:00.</p>
+          </section>
+          <section class="card drop" id="bench" aria-label="Без позиции">
+            <h2>Без позиции</h2>
+            <div id="benchlist" class="chips"></div>
+            <p class="muted" id="benchempty">Никого. Перетащите сюда, чтобы снять человека с позиции.</p>
+          </section>
+          <section class="card" aria-label="Проверки">
+            <h2>Проверки</h2>
+            <div id="checks"></div>
+          </section>
+          <section class="card" aria-label="Заметка к дню">
+            <h2>Заметка к росписи</h2>
+            <label class="sr" for="note">Заметка</label>
+            <textarea id="note" rows="3" maxlength="600" placeholder="Например: банкет у 3/4 с 19:00, зону 10 не сажать"></textarea>
+            <div class="row-end"><span class="muted" id="notehint">Печатается на листе и уходит в Telegram.</span><button type="button" class="btn" id="notesave">Сохранить</button></div>
+          </section>
+          <section class="card" aria-label="Опоздания">
+            <h2>Опоздания и уходы</h2>
+            <div id="latelist" class="small"></div>
+          </section>
+          <section class="card" aria-label="Что изменено">
+            <h2 id="chtitle">Изменено</h2>
+            <div id="changes" class="small"></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="/static/common.js?v=13"></script>
+<script src="/static/app.js?v=11"></script>
+</body>
+</html>

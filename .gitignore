@@ -1,0 +1,13 @@
+.env
+*.key
+google-key.json
+*.db
+*.db-*
+*.xlsx
+*.xls
+__pycache__/
+.pytest_cache/
+venv/
+.venv/
+logs/
+data/layouts_custom*

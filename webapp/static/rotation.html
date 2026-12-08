@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Роспись — Очередность</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="stylesheet" href="/static/style.css?v=12">
+</head>
+<body>
+<div class="app">
+  <nav class="side" id="side" aria-label="Разделы"></nav>
+  <main>
+      <header class="top">
+        <div><div class="sub">Позиции по дням (главные — с 12:00 и 16:00)</div>
+          <div class="daynav">
+            <button type="button" class="btn icon" id="prev" aria-label="Раньше" data-icon="left"></button>
+            <h1 id="title">Очередность</h1>
+            <button type="button" class="btn icon" id="next" aria-label="Позже" data-icon="right"></button>
+          </div></div>
+        <div class="actions"><a class="btn" href="/api/rotation.xlsx">Скачать Excel (вся)</a></div>
+      </header>
+      <div id="toast" class="toast hidden" role="status"></div>
+      <section class="card"><div class="tablebox" id="table"></div>
+        <p class="muted">«утро 3/4→4, вечер 9» — позиции по порядку. Наведите на ячейку — по часам. Отмечены фиолетовой рамкой — записи не из бота (вручную в Google). Нажмите на дату — откроется роспись.</p></section>
+  </main>
+</div>
+<script src="/static/common.js?v=13"></script>
+<script src="/static/rotation.js?v=11"></script>
+</body>
+</html>

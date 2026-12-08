@@ -1,0 +1,8 @@
+ortools>=9.10       # CP-SAT: расстановка и недельный график
+pillow>=10          # картинка-роспись
+openpyxl>=3.1
+aiohttp>=3.9        # сайт
+aiogram>=3.31,<4    # Telegram-бот
+aiohttp-socks>=0.8
+gspread>=6.1        # Google Таблицы
+pytest>=8

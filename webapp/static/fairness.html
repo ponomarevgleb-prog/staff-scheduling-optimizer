@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Роспись — Справедливость</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="stylesheet" href="/static/style.css?v=12">
+</head>
+<body>
+<div class="app">
+  <nav class="side" id="side" aria-label="Разделы"></nav>
+  <main>
+      <header class="top">
+        <div><div class="sub" id="sub">Горячие зоны</div><h1>Справедливость</h1></div>
+        <div class="actions"><label class="sr" for="days">Период</label>
+          <select id="days" class="select"><option value="14">14 дней</option><option value="30">30 дней</option><option value="60">60 дней</option></select></div>
+      </header>
+      <div id="toast" class="toast hidden" role="status"></div>
+      <div class="twocol wide">
+        <section class="card"><h2>Доля смен на горячих зонах</h2><div id="rows"></div></section>
+        <section class="card"><h2>Что это</h2>
+          <p>Сколько раз каждый стоял на «горячих» зонах (больше гостей и выручки) — в доле от своих смен. Черта — среднее по залу.
+          Оранжевым — заметно больше среднего, серым — заметно меньше.</p>
+          <p>Симуляция на истории показала: правила очередности уже делят горячие зоны ровно, поэтому отдельное правило в росписи выключено — экран для контроля.</p></section>
+      </div>
+  </main>
+</div>
+<script src="/static/common.js?v=13"></script>
+<script src="/static/fairness.js?v=11"></script>
+</body>
+</html>

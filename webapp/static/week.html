@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Роспись — Неделя</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="stylesheet" href="/static/style.css?v=12">
+</head>
+<body>
+<div class="app">
+  <nav class="side" id="side" aria-label="Разделы"></nav>
+  <main>
+      <header class="top">
+        <div><div class="sub" id="sub">Расписание официантов по дням</div>
+          <div class="daynav">
+            <button type="button" class="btn icon" id="prev" aria-label="Прошлая неделя" data-icon="left"></button>
+            <h1 id="title">Неделя</h1>
+            <button type="button" class="btn icon" id="next" aria-label="Следующая неделя" data-icon="right"></button>
+          </div></div>
+        <div class="actions">
+          <a class="btn hidden" id="gsheet" target="_blank" rel="noopener">Таблица «Роспись-бот»</a>
+          <button type="button" class="btn main editor" id="plan">Составить черновик по заявкам</button>
+        </div>
+      </header>
+      <div id="toast" class="toast hidden" role="status"></div>
+      <section class="card" aria-label="Росписи на неделю">
+        <div class="planhead"><h2>Росписи на неделю</h2>
+          <div class="actions editor">
+            <button type="button" class="btn main" id="mkweek">Составить черновики на неделю</button>
+            <button type="button" class="btn" id="okweek">Утвердить все черновики</button>
+          </div></div>
+        <div class="weekdays" id="weekdays"></div>
+        <p class="muted">Бот составляет роспись на каждый день по расписанию — как в боте. Откройте день, поправьте, если нужно, и утвердите. Утверждённые дни бот не трогает.</p>
+      </section>
+      <section class="card"><h2>Расписание (из Google)</h2><div class="tablebox" id="sched"></div>
+        <p class="muted">Внизу — сколько людей в зале к часу: факт / обычно (медиана 6 прошлых недель). Красным — меньше обычного. Нажмите на день — откроется роспись.</p></section>
+      <section class="card hidden" id="plancard"><h2 id="plantitle">Черновик бота</h2><p class="muted" id="planmade"></p>
+        <div class="tablebox" id="plantable"></div><p class="muted" id="legend"></p></section>
+  </main>
+</div>
+<script src="/static/common.js?v=13"></script>
+<script src="/static/week.js?v=11"></script>
+</body>
+</html>

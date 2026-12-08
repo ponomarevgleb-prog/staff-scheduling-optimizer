@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Роспись — Доступы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="stylesheet" href="/static/style.css?v=12">
+</head>
+<body>
+<div class="app">
+  <nav class="side" id="side" aria-label="Разделы"></nav>
+  <main>
+      <header class="top">
+        <div><div class="sub">Вход на сайт — через бота (/sait), без паролей</div><h1>Доступы</h1></div>
+      </header>
+      <div id="toast" class="toast hidden" role="status"></div>
+      <section class="card" id="perma"></section>
+      <section class="card"><div class="tablebox" id="table"></div></section>
+      <section class="card hidden" id="invite"></section>
+      <div class="statgrid three">
+        <div class="card"><h2>Владелец</h2><p>Всё: макеты, доступы, отчёты, бэкапы.</p></div>
+        <div class="card"><h2>Менеджер зала</h2><p>Росписи, перетаскивание, команды, утверждение, неделя, откат версий.</p></div>
+        <div class="card"><h2>Только просмотр</h2><p>Видит росписи, очередность и журнал, ничего не меняет.</p></div>
+      </div>
+      <p class="muted">Новый менеджер: пусть напишет боту /start и передаст свой ID — его добавят в список бота (и сайта).</p>
+  </main>
+</div>
+<script src="/static/common.js?v=13"></script>
+<script src="/static/access.js?v=11"></script>
+</body>
+</html>

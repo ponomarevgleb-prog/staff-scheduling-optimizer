@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Роспись — Макеты</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="stylesheet" href="/static/style.css?v=12">
+</head>
+<body>
+<div class="app">
+  <nav class="side" id="side" aria-label="Разделы"></nav>
+  <main>
+      <header class="top">
+        <div><div class="sub">Схемы зала: зоны, номера позиций, скачивание</div><h1 id="title">Макеты</h1></div>
+        <div class="actions">
+          <a class="btn" href="/api/layouts/pdf">Все схемы — PDF</a>
+          <a class="btn" href="/api/layouts/xlsx">Все схемы — Excel</a>
+          <a class="btn" id="png" href="#">Эта схема — PNG</a>
+        </div>
+      </header>
+      <div id="toast" class="toast hidden" role="status"></div>
+      <div class="layoutgrid">
+        <section class="card sizes" aria-label="Схемы"><h2>Схемы</h2><div id="sizes" class="sizelist"></div>
+          <div class="newscheme owneronly">
+            <label for="newsize">Новая схема на</label>
+            <div class="row"><input id="newsize" type="number" min="2" max="16" value="13"> <button type="button" class="btn" id="newbtn">Создать из этой</button></div>
+          </div></section>
+        <section class="card" aria-label="Схема">
+          <div class="planhead"><h2 id="schemetitle">…</h2>
+            <span class="hint owneronly">Тяните номер зоны мышкой, чтобы передвинуть подпись. Нажмите — изменить.</span></div>
+          <div class="slotbar owneronly">
+            <button type="button" class="btn" id="addzone">+ Зона</button>
+            <button type="button" class="btn" id="resetbtn">Вернуть как в Excel</button>
+            <button type="button" class="btn main" id="save">Сохранить для бота</button>
+            <span class="zoom"><button type="button" class="btn icon" id="zout" aria-label="Мельче" data-icon="minus"></button><span id="zval">100%</span><button type="button" class="btn icon" id="zin" aria-label="Крупнее" data-icon="plus"></button></span>
+          </div>
+          <div class="planscroll"><div class="plan" id="plan"><img id="planimg" alt="Схема зала"></div></div>
+        </section>
+        <aside class="stack">
+          <section class="card hidden" id="zonecard"><h2>Зона</h2>
+            <label class="field">Подпись на схеме<input id="zlabel" type="text" maxlength="12"></label>
+            <div class="muted">Номера позиций схемы на 12 (для очередности)</div>
+            <div class="numgrid" id="znums"></div>
+            <button type="button" class="btn danger" id="zdel">Удалить зону</button>
+          </section>
+          <section class="card"><h2>Проверка</h2><div id="checks"></div></section>
+        </aside>
+      </div>
+  </main>
+</div>
+<script src="/static/common.js?v=13"></script>
+<script src="/static/layouts.js?v=11"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Роспись — Официанты</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="stylesheet" href="/static/style.css?v=12">
+</head>
+<body>
+<div class="app">
+  <nav class="side" id="side" aria-label="Разделы"></nav>
+  <main>
+      <header class="top">
+        <div><div class="sub">Где стоял, повторы, переходы, давно не был</div><h1 id="title">Официанты</h1></div>
+        <div class="actions">
+          <label class="sr" for="who">Официант</label><select id="who" class="select"></select>
+          <label class="sr" for="days">Период</label>
+          <select id="days" class="select"><option value="30">30 дней</option><option value="60">60 дней</option><option value="90">90 дней</option></select>
+        </div>
+      </header>
+      <div id="toast" class="toast hidden" role="status"></div>
+      <div class="statgrid" id="stats"></div>
+      <div class="twocol">
+        <section class="card"><h2>По дням</h2><div class="cal" id="cal"></div>
+          <p class="muted">Жёлтым — повтор позиции, зелёной рамкой — переход за смену. Наведите на день — по часам.</p></section>
+        <section class="card"><h2>Сколько раз на позиции</h2><div id="bars"></div></section>
+      </div>
+  </main>
+</div>
+<script src="/static/common.js?v=13"></script>
+<script src="/static/waiters.js?v=11"></script>
+</body>
+</html>

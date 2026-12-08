@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Роспись — Журнал</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="stylesheet" href="/static/style.css?v=12">
+</head>
+<body>
+<div class="app">
+  <nav class="side" id="side" aria-label="Разделы"></nav>
+  <main>
+      <header class="top">
+        <div><div class="sub">Все действия в боте и на сайте</div><h1>Журнал</h1></div>
+        <div class="actions" role="group" aria-label="Фильтр">
+          <button type="button" class="btn filter sel" data-g="">Всё</button>
+          <button type="button" class="btn filter" data-g="rospis">Росписи</button>
+          <button type="button" class="btn filter" data-g="fail">Ошибки и непонятые команды</button>
+          <button type="button" class="btn filter" data-g="site">Сайт</button>
+        </div>
+      </header>
+      <div id="toast" class="toast hidden" role="status"></div>
+      <div class="twocol wide">
+        <section class="card"><div id="events"></div><button type="button" class="btn" id="more">Показать ещё</button></section>
+        <section class="card hidden" id="vercard"><h2 id="vertitle">Версии</h2><div id="versions"></div>
+          <p class="muted">«Вернуть» записывает прежнюю версию в архив и очередность заново (как «Утвердить»). Сам возврат тоже попадает в журнал.</p></section>
+      </div>
+  </main>
+</div>
+<script src="/static/common.js?v=13"></script>
+<script src="/static/journal.js?v=11"></script>
+</body>
+</html>
