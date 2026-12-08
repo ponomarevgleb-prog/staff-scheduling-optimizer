@@ -7,7 +7,7 @@
 
 ![Демо](media/scheduler-demo.gif)
 
-
+Видео-демонстрация (1 мин):
 https://github.com/user-attachments/assets/77d185a9-6560-46ea-9139-a5dafae261a1
 
 
